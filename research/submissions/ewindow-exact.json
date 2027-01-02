@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS list recovery with e errors is decided on large domains by exactly max(k+e+1, (l+1)(e+1)) points, all k, l, e, every field",
+  "claim": "Selected theorem EWin.result (Lean 4.36.0, Mathlib only, the six imports of #5075; one dependency, credited #5075, root ListDrop.result, cited in the first step; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting of #5031/#5055/#5075: F a field, D a finite subset of F, lists L x of at most l elements; S is e-consistent when some p of degree < k has p(x) in L x at all points of S but at most e. h points decide on D when, for all such lists, D is e-consistent iff every subset of at most h points is.\nTheorem. Let H = l(k+e)+e+1, q = C((H+e)l, k), N = H+e+1+(k-1)q^2 (#5075's N) and N' = N+((k-1)q^2+2^q)(2^q+1)^e. For every field, all k, l >= 1, e >= 0, every domain of at least N' points and every h: h points decide iff h >= max(k+e+1, (l+1)(e+1)).\nSo on large domains the deciding number is exactly max(k+e+1, (l+1)(e+1)) for every (k, l, e), with no window. For e = 1 it is max(k+2, 2l+2): k+2 inside #5075's window 2l <= k <= 3l-1, where #5075 gives k+2 or k+3; e.g. (4,2,1): 6, (5,2,2): 9 (#5075: 9 or 10). At e = 0 it is #5075's max(k,l)+1, at l = 1 #4843's max(2e+2, k+e+1).\nProof. (=>) is #5075 (b). (<=): if every h-set is e-consistent and D is not, #5075 (a1) at h1 = max(k+2e+1, (l+1)(e+1)) <= H gives an e-inconsistent S with h < |S| <= H. Lemma A (new; pattern-stable generic sequence): with A_i = S u {x_0..x_(i-1)} and Q(A) #5075's set of polynomials of degree < k fitting k list points of A, there are distinct x_0..x_e in D outside S, x_e outside the agreement set of Q(A_e), such that every member of Q(A_i) meeting the list at x_i also meets the list at x_e. Its proof keeps a pool of points with the meet patterns of x_0..x_(n-1) and splits it by the at most 2^q patterns over A_n (pigeonhole). Lemma B: every polynomial of degree < k missing at most e lists on T u X (T in S, |T| = h-e-1 >= k, X = {x_0..x_e}) lies in R_e, the members of Q(A_e) meeting the list at x_e: at its largest met index m it fits k list points of A_m (the step in #5075's gen2), and by Lemma A it meets the list at x_e. R_e has at most l members, which meet at most l(e+1) <= h-e-1 lists on X, and #5075's pigeonhole step finish yields an e-inconsistent set of h points: a contradiction.",
+  "novelty": "New lemma, pattern-stable generic sequences: on a large domain the e+1 auxiliary points of #5075's genericity argument can be chosen, by a pigeonhole over meet patterns at each step, so that every candidate polynomial meeting the list at an earlier auxiliary point also meets it at the last one. The candidates then collapse from the union of the sets R_n (up to l(e+1) polynomials, which #5075's weighted count (a2) pays for with l(e+1)(e+2)/2+e+1 points) to one set R_e of at most l polynomials, and a single pigeonhole step closes the argument at (l+1)(e+1) points. From #5075 the proof calls Q, Sig, card_Q, card_Sig, card_hit, finish and, through ListDrop.result, (a1) and (b); the largest-met-index step is #5075's, restated because it sits inside gen2. Lemma A and the collapse to R_e are in none of #5075, #5055, #4843.\nGap closed, verbatim from credited #5075 (its jury: 'conditional thresholds for error-tolerant cases'): 'With e >= 1 errors the large-domain number is exact only outside the window l(e+1)-e < k < l(e+1)(e+2)/2 (for e = 1: 2l <= k <= 3l-1); inside it only the two bounds are given.' On domains of at least N' points it is now exact for all k, l, e and every field. This completes the answer to #5055's 'whether the same drop happens for l >= 2 is open', which #5075 gave outside the window.\nNot a split of one result: a new argument turns #5075's two conditional thresholds into one exact value for all parameters on domains of at least N' points, closing the window the credited record names as open.\nDuplicate check 2 Jan 2027: gh search over all PR states (list recovery, e errors, deciding number, 5075, 5055, points decide, ListDrop, (l+1)(e+1), pattern stable, generic sequence, e-consistent) and the newest 40 PRs (through #5288). Lane records (#4843, #4957, #5031, #5055, #5075, #5121, #5148, #5189, #5265, #5272, #5287) treat single words, zero errors, short domains or other quantities; none treats e >= 1 lists inside the window.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075 (credited, ours): RS list recovery on large domains is decided by exactly max(k,l)+1 points over every field; with e errors two thresholds (a1), (a2) and the lower bound (b); root ListDrop.result",
+      "relationship": "Declared dependency. Its (a1) gives the small e-inconsistent set, its (b) the converse, and its genericity framework (Q, Sig, card_hit, finish) is called. Its limitation names the window closed here. Its sequential choice gseq and weighted count (a2) are replaced by Lemma A and the single candidate set R_e."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain; root ListErr.result",
+      "relationship": "In the dependency closure (through #5075). Its number H bounds the small inconsistent set, and its limitation asks whether the drop below H happens for l >= 2; #5075 answered this outside the window, and this record completes it inside. Not called directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4843 (credited, instasamer): e-closeness to RS[k] is decided on max(2e+2, k+e+1) points on long domains",
+      "relationship": "The l = 1 case (a single word), where the value here equals #4843's and #4843 is stronger (far shorter domains). Its points in general position are the l = 1 form of genericity; the pattern-stable choice is not in it. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain; root ListHelly.result",
+      "relationship": "Source of the setting used here (lists of size at most l, the number of points that decide). In the dependency closure through #5075; not called by this proof."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon list recovery): exact number of positions deciding list recovery with e errors on large domains; pattern-stable genericity",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout on the window left open by our credited #5075 reduced it to a finite selection problem; a maths pass then found the shorter route through pattern-stable generic points, and an independent review re-derived each step against #5075's Lean. Checks before the Lean build (Python, exact, over prime fields up to 2^32): in two independent checks, 372 trials in ten cases with l <= 2, e <= 3 from (2,1,1) and 136 trials from (4,2,1) to (9,2,2), all inside the window, every e-fit of T u X lay in R_e for every T, with worst-case point choices and 0 failures, while #5075's plain sequential choice put fits outside R_e in every class-structured trial; the lower-bound constructions of #5075 (b) were re-checked in 23 window cases. The Lean proof was written after these checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ewindow-exact.json",
+    "reproduce": "pnp check research/submissions/ewindow-exact.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0; dependency pr-5075-3adec58c742d-fd4d40cb0500, whose closure brings #5031 and #5055). Selected theorem EWin.result; Mathlib only, the six imports of #5075. Axioms: propext, Classical.choice, Quot.sound. No native_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5075-3adec58c742d-fd4d40cb0500",
+      "use": "The first step of EWin.result records B_73a6111a9cbf...ListDrop.result. Its conjunct (1) gives threshold (a1), which supplies the e-inconsistent set S of at most H points, and the lower bound (b), which is the converse of the iff; its lemmas Q, Sig, mem_Q, Q_mono, card_Q, card_Sig, card_hit, Rset, bad_of_not and finish are called in Lemma A, Lemma B and the closing step.",
+      "importance": "Without #5075 there is no small inconsistent set to start from, no candidate set Q with its agreement set Sig, no pigeonhole step finish and no lower bound; the new lemma replaces only #5075's sequential choice and weighted count (a2) inside that framework."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and bounds of #5031 and #5055 and #5055's gap sentence (instasamer), the l = 1 value (#4843, instasamer). Ours, credited earlier in #5075 and called here: the genericity framework (Q, Sig, card_hit, finish, the largest-met-index step), threshold (a1) and the lower bound (b). New here: Lemma A (pattern-stable generic sequence: pool invariant, pigeonhole over meet patterns, last point outside the agreement set), Lemma B (every fit lies in R_e), the closing count with the single candidate set R_e, the exact value for all (k, l, e) on domains of at least N' points, and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "N' is far from sharp and larger than #5075's N: the pigeonhole over meet patterns costs the factor (2^q+1)^e. On domains between N and N', #5075's (a1) and (a2) remain the best upper bounds proved, so the exact value, and the replacement of (a1)/(a2) by it, hold only from N' points on. Whether the value already holds from N points on inside the window is open: our reduction leaves a finite multi-cover selection problem for the candidate polynomials (its core is l >= 2, l e < k < l(e+1)(e+2)/2, by paper arguments not formalized here), and exhaustive CP-SAT searches in small cases found no counterexample. No sharp domain threshold is claimed. At l = 1 nothing is new: #4843 gives the same value on far shorter domains. The largest-met-index step re-derives the corresponding step inside #5075's gen2 rather than calling a lemma. As in the roots of #5055 and #5075, the consistency predicate is a variable with its defining equivalence as hypothesis, which determines it. Existence only: no algorithm. Specific to Reed-Solomon codes (evaluations of polynomials of degree < k at distinct points). No claim about any protocol."
+}
