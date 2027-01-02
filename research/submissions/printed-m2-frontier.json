@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact m = 2 frontier of printed list-three designs: over every F_q with q >= 3, rate (n-4)/n and Lambda >= 3 iff 6 <= n <= q^2+1",
+  "claim": "Exact m = 2, s = 1 frontier for list size 3 of printed subspace designs over every finite field with at least 3 elements. Root PrintedM2.result (Lean 4.36.0, pinned ArkLib 08dd9464, import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign; no dependency), stated over CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate with the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (1 outside) written at s = 1, verbatim as in #5017 and #5113 (#4758 at s = 1).\nTheorem. Let F be a finite field with q >= 3 elements and n >= 1. (1) Some C <= (Fin n -> Fin 1 -> F) with alphabetRate C = R = (n-4)/n is a printed s = 1 subspace design with Code.Lambda(C, (1-R)/2) >= 3 if and only if 6 <= n <= q^2 + 1. (2) For n > q^2 + 1 no C of rate (n-4)/n is a printed s = 1 design at all.\nLane consequence: at m = 2, s = 1 the necessary conditions of credited #4358 (3m <= n, m(s+3) <= 2n, here n >= 6) are sufficient over F_q exactly up to n = q^2 + 1, and beyond it the design itself fails. Reduction (a) is the classical code-cap correspondence and part (2) is exactly the Bose-Qvist cap bound; new is the existence half of part (1) above the earlier ranges (n <= q for odd q, C(n,3) < q in general).\nProof (all formalized). (a) At rate (n-4)/n the design forces dim C = n-4 and minimum weight at least 4 (the r = 1 term of a line span{c} counts the zeros of c). So the images h_i of the unit vectors in V = F^n/C, of dimension 4, have any three independent: an n-cap of PG(3, q). (b) n <= q^2 + 1. Odd q (Bose 1947): a plane arc has at most q + 1 points (a (q+2)-arc meets every line through h_0 + h_1 in 0 or 2 points, but q + 2 is odd); the q + 1 planes through a secant then carry at most q - 1 further points each. Even q >= 4 (Qvist 1952): the tangents of a (q+1)-arc meet in one point, its nucleus, which lies on no secant. A cap with q^2 + 2 <= k <= q^2 + q + 1 points has a tangent line, a plane through it meeting the cap in a (q+1)-arc, and that arc's nucleus N. Every plane through N carries at most q + 1 cap points, so if N were on a secant Bose's count would give k <= q^2 + 1; hence the cap extends by N. A (q^2+q+2)-cap is impossible: every plane through a secant carries q + 2 points, some line misses the cap, and the planes through that line would split q^2 + q + 2 into blocks of q + 2. (c) Lambda >= 3 at radius 2/n needs three codewords within distance 2 of one word, hence three disjoint pairs: n >= 6 (#4358's 3m <= n at m = 2, re-proved). (d) For 6 <= n <= q^2 + 1: with N(a,b) = a^2 + ab + c b^2 anisotropic, the elliptic quadric {(1, N(a,b), a, b)} u {(0,1,0,0)} is a (q^2+1)-cap, and the pairs (a,b), (-a-b,b) with 2a + b != 0 span secants through e_2 = (0,0,1,0). Three such secants whose points span F^4, plus n - 6 further quadric points, are the columns of H. C = ker H has dimension n - 4 and minimum weight 4. With w_s = kappa_s^(-1)(e_{A_s} - e_{A'_s}), the codewords 0, w_1 - w_2 and w_1 - w_3 lie within distance 2 of w_1.",
+  "novelty": "New: printed s = 1 list-three designs at m = 2 exist at every length 6 <= n <= q^2 + 1 over every F_q with q >= 3, beyond every earlier construction (odd q with n <= q: #5017, our #5022; C(n,3) < q: our #5113; q >= 2^(n+4): our open #5253; n = 6: #4758), and the Bose-Qvist bound makes this exact. Equivalently, the m = 2 small-field threshold: a length n >= 6 is reachable over F_q (q >= 3) iff n - 1 <= q^2. With #4758 (F_2) and #5113 (infinite fields), m = 2, s = 1 is now classified over every field. Gaps closed, verbatim: #4758 'It does not classify binary s>=2, other characteristics, or m>=3.' and #4590 'The sphere-packing bound is necessary and may not be tight for general (q,s,m)' (at m = 2, s = 1 it allows n <= q^2 + q + 2; the exact bound is q^2 + 1, attained).\nNew step: list size 3 at radius 2/n is three secants of the parity-check cap through one point off it, realized at every length by sub-caps of an elliptic quadric with three secants through (0,0,1,0) whose six points span F^4.\nKnown, credited and re-proved in Lean: the minimum-weight form of the design (as in #5017, #5113, #5251); the code-cap correspondence (Bose 1947, Hill 1978); n >= 6 (#4358's 3m <= n); caps of PG(3, q), q > 2, have at most q^2 + 1 points (Bose 1947 odd q, Qvist 1952 even q); an elliptic quadric is a (q^2+1)-cap with q(q-1)/2 secants through each point off it (Hirschfeld 1985, ch. 16).\nSearch 2 Jan 2027, all PR states (printed, cap, quadric, ovoid, m=2, list-three, Bose, q^2+1, elliptic, PG(3, secant, nucleus, 4758) and the newest 40 PRs (to #5273): no record treats caps or the m = 2 range n > q; closed #289/#339 study evaluation codes on elliptic quadrics, not printed designs; our open #5267 says nothing new at m = 2.",
+  "prior_art": [
+    {
+      "reference": "R. C. Bose, Mathematical theory of the symmetrical factorial design, Sankhya 8 (1947) 107-166: a cap of PG(3, q), q odd, has at most q^2 + 1 points; R. Hill, Caps and codes, Discrete Math. 22 (1978) 111-137: codes of minimum distance 4 and caps",
+      "relationship": "Step (a) is the classical code-cap correspondence (the design is an [n, n-4, >= 4]_q code, i.e. an n-cap of PG(3, q)). The odd-q case of part (2) is exactly Bose's theorem, re-proved in Lean (planar arc bound by parity at h_0 + h_1, then the planes through a secant). Credited, not claimed as new."
+    },
+    {
+      "reference": "B. Qvist, Some remarks concerning curves of the second degree in a finite plane, Ann. Acad. Sci. Fenn. Ser. A I 134 (1952); J. W. P. Hirschfeld, Finite Projective Spaces of Three Dimensions (1985), ch. 16",
+      "relationship": "The even-q case (q >= 4) of part (2) is exactly the classical bound: nucleus of an oval, extension of a cap by a nucleus, no (q^2+q+2)-cap. Re-proved in Lean; credited to these sources, not claimed as new."
+    },
+    {
+      "reference": "A. Barlotti, Boll. Un. Mat. Ital. (3) 10 (1955) 498-506; G. Panella, Boll. Un. Mat. Ital. (3) 10 (1955) 507-513: for odd q every ovoid of PG(3, q) is an elliptic quadric",
+      "relationship": "Context for the construction, which uses only the classical converse (an elliptic quadric is a (q^2+1)-cap, re-proved as cap_pt) and the fact that q(q-1)/2 >= 3 of its secants pass through each point off it (Hirschfeld ch. 16); the three secants are exhibited explicitly. The characterization itself is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4758 (credited): for n >= 6 a binary m = 2, s = 1 design with Lambda >= 3 exists iff n <= 8; an n = 6 realization for s <= 3 over every field",
+      "relationship": "Its limitation names other characteristics as open; this record settles m = 2, s = 1 over every finite field with q >= 3, and with #4758 over all finite fields. Its n = 6, s = 1 realization is the case n = 6 here when F is finite with q >= 3. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4590 (credited): every printed design of rate (n-2m)/n over F_q satisfies a sphere-packing inequality (no list condition)",
+      "relationship": "At m = 2, s = 1 its inequality 1 + (n-1)(q-1) <= q^3 gives n <= q^2 + q + 2. Part (2) here is the same kind of statement (designs, no list condition) and sharpens it to n <= q^2 + 1, attained by part (1). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5017 (credited): s = 1, Lambda >= 3 iff 3m <= n over fields with m distinct m-th roots of unity and at least n elements; https://github.com/MuncleUscles/pq-theory/pull/5022 (ours, credited): existence at every s >= 1 over fields with an element of order m and at least n elements",
+      "relationship": "At m = 2, s = 1 over finite fields both need odd q and give 6 <= n <= q, inside part (1) here. They cover m >= 3 (and #5022 s >= 2), which this record does not. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5113 (ours, credited): printed s = 1 list-three designs iff n >= 3m over fields with |F| > C(n, 2m-1); https://github.com/MuncleUscles/pq-theory/pull/5253 (ours, open): iff 3m <= n and m(s+3) <= 2n over finite fields with q >= 2^(sn+4)",
+      "relationship": "At m = 2, s = 1 over finite fields their ranges C(n,3) < q and q >= 2^(n+4) lie inside this one; over infinite fields #5113 settles m = 2. The helper lemmas design_of_minWt and close_of_dist are reused from #5113's source (our own code). No dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5023 (credited): m = 3, n = 9, s = 1, Lambda >= 3 iff F is not F_2; https://github.com/MuncleUscles/pq-theory/pull/5251 (credited): m = 4, n = 12 in characteristics 2, 3 and 5",
+      "relationship": "Different m (3 and 4); no overlap with the m = 2 statement here. Not used."
+    }
+  ],
+  "research_direction": "Summit T5: subspace-design list-size bounds and small-field thresholds (exact m = 2 list-three frontier over F_q)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A limitation scout read the printed-profile lane (#4358, #4590, #4758, #5017, #5023, #5113, #5251), noticed that at m = 2 the design condition is a cap condition in PG(3, q), and checked by exhaustive search for q = 3, 4, 5, 7 that an elliptic quadric carries three secants through an external point giving minimum distance 4 and list size 3. The cap bounds are classical (Bose 1947, Qvist 1952)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-m2-frontier.json",
+    "reproduce": "Run pnp check research/submissions/printed-m2-frontier.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at pinned ArkLib 08dd9464; no dependency). Selected theorem PrintedM2.result; rendered statement 24,039 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the cap bounds of Bose (1947, odd q) and Qvist (1952, even q, oval nuclei), the code-cap correspondence (Bose; Hill 1978), the cap property and secant count of elliptic quadrics (Hirschfeld ch. 16; Barlotti and Panella 1955 characterize odd-q ovoids, not used), the necessity 3m <= n (#4358), the binary cutoff #4758, the obstruction #4590 and the helper lemmas design_of_minWt and close_of_dist (our #5113). Ours: reading printed m = 2 list size 3 as three secants of the cap through a point off it, the elliptic-quadric construction with three such secants and full rank, and the Lean formalization of everything, the classical cap bounds included. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Only m = 2 and s = 1: nothing is claimed for s >= 2 or m >= 3. q = 2 is not covered (there the answer is 6 <= n <= 8, credited #4758; the quadric gives only q^2 + 1 = 5 points). The root proves Lambda >= 3, not its exact value, at rate exactly (n-4)/n. The cap bounds (Bose 1947, Qvist 1952), the code-cap correspondence (Hill 1978), the secant count of elliptic quadrics (Hirschfeld ch. 16) and n >= 6 (#4358) are known and are re-proved here only for this use; the new content is the list-three reading as three concurrent secants and the resulting existence for q < n <= q^2 + 1, which makes the m = 2 frontier exact. Not an enrolled milestone."
+}
