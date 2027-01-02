@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS[2] list recovery on repeated points reduces to tangency sets of PG(2,q): (e+1)floor(q^(3/2)) coordinates decide; exact at square q and q <= 7",
+  "claim": "Selected theorem RS2Tan.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). K is a finite field with q elements; coordinates x of any type carry an evaluation point phi(x) in K, repeated any number of times, and a list L x of any size; RS[2] is the polynomials of degree < 2 (non-vertical lines). The statement mentions only Mathlib declarations: two predicates are bound variables fixed by defining hypotheses (as in credited #5055 and #5189). E e phi L S: some line misses at most e lists on S. R e D, for D in K^2: the configuration D x Fin(e+1), with point P.1 and list K minus {P.2} at (P, j), is minimal e-inconsistent (E fails, and holds after any one-point deletion). A tangency set is a D with, at each of its points, a non-vertical line meeting D only there.\n(1) Every finite field, every e and phi, lists of any size: a minimal e-inconsistent S has |S| <= (e + 1) floor(q^(3/2)) (Nat.sqrt(q^3)); indeed |S| <= (e + 1)|D| for an affine tangency set D with |D|^2 <= q^3.\n(2) e = 0, lists K minus {v x}: S is minimal inconsistent iff x -> (phi x, v x) is injective on S and its image is a minimal blocking set of the non-vertical lines (meets each one, with a tangent at each point).\n(3) Every e: if D meets every non-vertical line and has a tangent at each point, then R e D.\n(4) q = r^2: H = {(x, y) : y^r + y = x^(r+1)} has r^3 points and R e H.\n(5) Every field with q in {2, 3, 5, 7} elements has D with |D| = floor(q^(3/2)) = 2, 5, 11, 18 and R e D.\nReading: the largest minimal e-inconsistent configuration N_e(q), i.e. the number of coordinates that decide e-consistency, satisfies (e + 1)(b(q) - 1) <= N_e(q) <= (e + 1)(s(q) - 1), with b(q) the largest minimal blocking set and s(q) the largest tangency set of PG(2,q) (adjoin V = (0:1:0) with the line at infinity as its tangent). N_e(q) = (e + 1) floor(q^(3/2)) exactly at every square q and at q = 2, 3, 4, 5, 7; at q = r^2, l = q - 1 this is (e + 1)(l + 1)^(3/2).\nProof. #5189's least cover gives lines Q_y with private coordinates z_y; the points (phi z_y, Q_y(phi z_y)) are distinct and the graph of Q_y meets them only at its own point. Count (Bruen-Thas): adjoin V with the line at infinity; over the q^2 + q - m points outside the set, the tangent incidences a_u have sum q(m + 1) and square sum (m + 1)(m + q), and Cauchy-Schwarz gives m^2 <= q^3. Hermitian curve: u -> u^r is additive; y^r + y has r-point fibres over {z : z^r = z} and the norm u^(r+1) maps onto that set (root counting), so |H| = r^3 and every line meets H; the line of slope x0^r through (x0, y0) meets H only there. Replication multiplies by e + 1. Small fields: explicit sets over ZMod p by decide, moved along ZMod.ringEquiv.",
+  "novelty": "New: the reduction of RS[2] list recovery with e errors on repeated evaluation points to tangency sets of the plane, with an exact dictionary to minimal blocking sets when each list omits one value. Through it the number of deciding coordinates is (e + 1) floor(q^(3/2)), exact at every square q and at q = 2, 3, 4, 5, 7. This answers, for k = 2 over every finite field, the limitation of our credited #5189 that reads verbatim: \"repeated points inside a larger set of distinct points, folded codes with tuple symbols and other linear codes of dimension k are not treated\" (its first part): an upper bound for every evaluation map, exact at square q and at q <= 7 when the points cover F_q. The mechanism differs (tangent lines of a planar point set, not fibre bounds) and so does the answer: superlinear, (e + 1)(l + 1)^(3/2) at l = q - 1, q = r^2, above every pull-back from 3 points; #5189's (e + 1)(kl + 1) for l <= 4 fails once points repeat beyond k + 1 values (F_4, l = 3: 8(e + 1) against 7(e + 1); F_5, l = 4: 11(e + 1) against 9(e + 1)). Not new (classical, cited): the bound on tangency sets is Bruen-Thas (1977), whose proofs use only the tangent at each point (arXiv:1703.07843, Remark 3.1); part (1)'s count is that argument in affine form with the vertical point at infinity. The extremal set at square q is the classical Hermitian unital (Bose; Segre) minus its point at infinity. The least cover and the replication are #5189's steps (the cover's first step is credited #5055's). No credited record links list recovery to tangency or blocking sets; the ledger's blocking-set records (#3929, #4702 and follow-ups) use cutting blocking sets for joint proximity. Duplicate check 2027-01-02, all PR states up to #5297: no overlap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5189 (credited, filipmm, ours): RS[k] list recovery with e errors on k+1 repeated points: exactly (e+1)M(k,l) coordinates decide (char 0); (e+1)(kl+1) suffice iff l <= 4 (k >= 2)",
+      "relationship": "The record whose limitation is closed here at k = 2 over finite fields. Its least cover (RepErr.cover) is copied at k = 2 and its replication step is re-proved for point sets, both credited; its root theorem is not used, so it is not a dependency. Here points repeat over all of F_q and the answer is (e + 1) floor(q^(3/2)) instead of (e + 1) M(2, l) <= 3l(e + 1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain",
+      "relationship": "List recovery with errors on distinct points; the first step of the cover (the fit of a one-point deletion misses exactly e + 1 lists) and the bound-predicate form of the statement are its. Not used as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+      "relationship": "The question (how many coordinates decide list recovery) on distinct points, zero errors: kl + 1. With repeated points the answer becomes superlinear in l at k = 2. Not used."
+    },
+    {
+      "reference": "A. A. Bruen and J. A. Thas, Blocking sets, Geometriae Dedicata 6 (1977) 193-203; S. Barwick and G. Ebert, Unitals in Projective Planes, Springer 2008, Theorem 2.16",
+      "relationship": "A tangency set (strong representative system) of PG(2,q) has at most q sqrt(q) + 1 points, with equality iff it is a unital. After the reduction, D plus V is such a set, so part (1)'s bound is this theorem; our count is its argument in affine form. Classical, not new."
+    },
+    {
+      "reference": "A. Bishnoi, S. Mattheus and J. Schillewaert, Minimal multiple blocking sets, arXiv:1703.07843, Remark 3.1",
+      "relationship": "Notes that all proofs of the Bruen-Thas upper bound use only that every point has a tangent, which is exactly what the reduction from list recovery provides (lists of any size, not only minimal blocking sets)."
+    },
+    {
+      "reference": "R. C. Bose, Calcutta Math. Soc. Golden Jubilee Commemoration Volume (1958/59) 341-354; B. Segre, Forme e geometrie hermitiane, con particolare riguardo al caso finito, Ann. Mat. Pura Appl. (4) 70 (1965) 1-201",
+      "relationship": "The Hermitian curve over F_(r^2) and its unital. H of part (4) is the unital with its one point at infinity, (0:1:0), removed; its tangent and secant properties are classical. Our contribution is reading it as an extremal list-recovery configuration."
+    },
+    {
+      "reference": "J. Barat and S. Innamorati, Largest minimal blocking sets in PG(2,8), J. Combin. Des. 11 (2003) 162-169",
+      "relationship": "The largest minimal blocking set of PG(2,8) has 23 points (unique). Through the dictionary this gives N_e(8) = 22(e + 1), meeting the bound floor(8^(3/2)) = 22; stated in prose only, not formalized."
+    },
+    {
+      "reference": "T. Szonyi, A. Cossidente, A. Gacs, C. Mengyan, A. Siciliano and Zs. Weiner, On large minimal blocking sets in PG(2,q), J. Combin. Des. 13 (2005) 25-41",
+      "relationship": "Improves the Bruen-Thas bound for minimal blocking sets at non-square q; the exact largest sizes are open, so N_e(q) at non-square q beyond 2, 3, 5, 7 (and 8) is not determined here."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of coordinates deciding RS[2] list recovery with e errors on repeated evaluation points",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5189",
+        "title": "RS[k] list recovery with e errors on k+1 repeated points: exactly (e+1)M(k,l) coordinates decide (char 0)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Our credited record: its limitation on repeated points beyond k + 1 values is closed here at k = 2; its least cover and replication are reused.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-02."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055",
+        "title": "RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record on list recovery with errors; the first step of the cover and the bound-predicate statement form are its.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1703.07843",
+        "title": "Minimal multiple blocking sets",
+        "authors": [
+          "A. Bishnoi",
+          "S. Mattheus",
+          "J. Schillewaert"
+        ],
+        "relationship": "Remark 3.1: the proofs of the Bruen-Thas tangency-set bound q sqrt(q) + 1 use only a tangent at each point, which the reduction provides.",
+        "priority_evidence": "arXiv preprint 1703.07843 (2017); the bound itself is Bruen-Thas, Geometriae Dedicata 6 (1977) 193-203."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record that poses the deciding-number question on distinct points; here it is answered on repeated points at k = 2.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A scout on 2027-01-02 found the reduction and the affine tangent count; an independent review replaced the affine count m(m - 1) <= q^3 - q by the projective m^2 <= q^3 and identified it with Bruen-Thas. Exhaustive searches over all point sets of AG(2,q), q <= 5, and over arbitrary lists with errors at (q, e) = (2, <= 3), (3, <= 2), (4, <= 1), (5, 0) gave (e + 1) floor(q^(3/2)) in every case; random search found the F_7 set. None of this is used in the proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-tangency.json",
+    "reproduce": "pnp check research/submissions/rs2-tangency.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0, no dependency). Selected theorem RS2Tan.result; Mathlib only (Mathlib.Tactic, Mathlib.FieldTheory.Finite.Basic). Axioms: propext, Classical.choice, Quot.sound. No native_decide; the small-field sets are checked by decide over ZMod 2, 3, 5, 7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the tangency-set bound and its tangent-only proof (Bruen-Thas; Bishnoi-Mattheus-Schillewaert), the Hermitian unital (Bose; Segre), the largest minimal blocking set of PG(2,8) (Barat-Innamorati), the first step of the cover and the bound-predicate form (#5055, instasamer), Mathlib's finite-field and polynomial root lemmas. Ours, credited earlier: the least cover with private coordinates and the replication (#5189). Ours, new: the reduction of list recovery on repeated points to tangency sets, the dictionary with minimal blocking sets, the reading of the Hermitian unital and of the small-field sets as extremal list-recovery configurations, and the Lean formalization (bt_count, tangency_bound, reduce, upper, repl, dict, frob, herm_core, transport, small, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "k = 2 only: for RS[k], k >= 3, two graphs share up to k - 1 points and the count gives nothing. Finite fields only; over infinite fields, or in characteristic 0 with more than k + 1 distinct points, the number is not determined. For a fixed set of n distinct points, 3 < n < q, only the upper bound is shown; the exact values need the evaluation points to cover F_q. Exact values at every square q and at q = 2, 3, 4, 5, 7 (q = 8 follows from Barat-Innamorati's 23-point minimal blocking set through the dictionary; not formalized). For other non-square q the bound floor(q^(3/2)) is not shown attained; the largest tangency and minimal blocking sets of PG(2,q) are open there. The exact configurations have lists of size q - 1: for lists of size at most l < q - 1 only the upper bound (e + 1) floor(q^(3/2)) is shown, and (e + 1)(l + 1)^(3/2) holds only at l = q - 1 (superlinear along l = r^2 - 1 over F_(r^2)). For e >= 1 the lower bounds replicate zero-error configurations, and the dictionary (2) is stated at e = 0. An error is a coordinate whose list is missed; no agreement fraction, Johnson radius or list size is bounded. Existence only: no algorithm. The statement uses bound predicates fixed by hypotheses (as #5055, #5189) to stay under the canonical statement size cap. No claim about any protocol."
+}
